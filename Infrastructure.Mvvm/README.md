@@ -1,8 +1,8 @@
-# Infrastructure.Mvvm
+# Infrastructure.MvvmBase
 
 Base classes for loading indicators and background operations in XAML applications.
 
-`Infrastructure.Mvvm` is a small, cross-platform NuGet package that provides a reusable base class
+`Infrastructure.MvvmBase` is a small, cross-platform NuGet package that provides a reusable base class
 for view models which need to show a loading state while long-running operations execute on a
 background thread. It builds on `Infrastructure.Foundation` so the same base class can be used
 with or without a specific architectural pattern.
@@ -60,14 +60,14 @@ classDiagram
 ## Installation
 
 ```bash
-dotnet add package Infrastructure.Mvvm
+dotnet add package Infrastructure.MvvmBase
 ```
 
 or in the project file:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Infrastructure.Mvvm" Version="1.0.0" />
+  <PackageReference Include="Infrastructure.MvvmBase" Version="1.0.0" />
 </ItemGroup>
 ```
 
@@ -206,7 +206,7 @@ public void LoadData()
 
 | Property | Value |
 | --- | --- |
-| Package ID | `Infrastructure.Mvvm` |
+| Package ID | `Infrastructure.MvvmBase` |
 | Version | `1.0.0` |
 | Target framework | `.NETStandard 2.0` |
 | License | MIT |
@@ -216,7 +216,7 @@ public void LoadData()
 
 ## Feedback & Contributing
 
-Infrastructure.Mvvm is released as open source under the MIT license.
+Infrastructure.MvvmBase is released as open source under the MIT license.
 Bug reports and contributions are welcome at the GitHub repository.
 
 ## License
