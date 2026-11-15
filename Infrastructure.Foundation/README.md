@@ -1,11 +1,12 @@
 # Infrastructure.Foundation
 
-Core MVVM building blocks for XAML applications: reusable command implementations and
+Core building blocks for XAML applications: reusable command implementations and
 property-change notification bases.
 
 `Infrastructure.Foundation` is a small, dependency-free NuGet package that covers the two mechanics
-every view model needs — binding commands to the UI and raising `PropertyChanged` — so that
-application projects can focus on business logic instead of re-implementing the same MVVM plumbing.
+every UI layer needs — binding commands to the view and raising `PropertyChanged` — so that
+application projects can focus on business logic instead of re-implementing the same plumbing.
+The package knows nothing about the architectural pattern used by the client.
 
 ## About
 
@@ -340,7 +341,7 @@ directives explicitly. The package has **no package dependencies**.
 | License | MIT |
 | Authors | Sukhov A.A. |
 | Repository | https://github.com/AntonSukhov/Infrastructure |
-| Tags | `mvvm`, `wpf`, `command`, `dotnet` |
+| Tags | `wpf`, `command`, `dotnet` |
 
 ## Feedback & Contributing
 
