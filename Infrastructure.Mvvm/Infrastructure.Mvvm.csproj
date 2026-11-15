@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <IsPackable>true</IsPackable>
+    <Version>1.0.0</Version>
+    <Authors>Sukhov A.A.</Authors>
+    <Description>A NuGet package providing a reusable base class for loading indicators and background operations in XAML applications. The `LoadingViewModelBase` class extends the property-change notification primitives from `Infrastructure.Foundation` and adds an `IsLoading` state along with a `RunWithLoading&lt;T&gt;` method for safe execution of long-running operations on a background thread. Targets .NET Standard 2.0 and has no direct reference to WPF or any UI framework.</Description>
+    <PackageTags>wpf;background;loading;dotnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/AntonSukhov/Infrastructure.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/AntonSukhov/Infrastructure</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <Copyright>© 2026 Sukhov A.A. All rights reserved.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure.Foundation\Infrastructure.Foundation.csproj" />
+  </ItemGroup>
+
+</Project>
