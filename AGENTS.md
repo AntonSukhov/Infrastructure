@@ -11,7 +11,7 @@
 Это **библиотека, а не приложение**: исполняемого входа нет, `bin/`/`obj/` — артефакты сборки.
 
 - Автор пакетов: `Sukhov A.A.`, репозиторий: https://github.com/AntonSukhov/Infrastructure
-- Решение: `Infrastructure.sln` (20 проектов), ветка по умолчанию: `main`
+- Решение: `Infrastructure.sln` (21 проект), ветка по умолчанию: `main`
 - Конфигурации стиля нет: в репозитории **нет** `.editorconfig`, `Directory.Build.props`,
   `Directory.Packages.props` и CI-конфигов. Стилистически ориентируемся на соседний код.
 
@@ -51,6 +51,13 @@ dotnet pack Infrastructure.Shared/Infrastructure.Shared.csproj -c Release -o ./n
   автоматически подключаемого `Microsoft.NETFramework.ReferenceAssemblies` (1.0.3), который
   предоставляет reference-сборки WPF для .NET Framework 4.8. Тестового проекта у `Infrastructure.Wpf`
   нет; проверить изменения можно только `dotnet build` и `dotnet pack`.
+- `Infrastructure.Mapping` и `Infrastructure.Mapping.AutoMapper` таргетят `netstandard2.0`
+  с `<LangVersion>latest</LangVersion>`. Это позволяет использовать современный синтаксис C#
+  (record, init-свойства, collection expressions) в потребительском коде, но внутри пакетов —
+  блочные неймспейсы и явные `using`.
+- AutoMapper 17.0.0 требует лицензионного ключа для коммерческого использования. В проектах,
+  где AutoMapper интегрируется напрямую (например, RM.WebApi), необходимо передать ключ
+  через `cfg.LicenseKey` или env-var `AUTOMAPPER_LICENSE_KEY`.
 - Ожидаемые предупреждения сборки: 3 nullable-предупреждения (`CS8600/CS8603/CS8604`) в
   `Infrastructure.EntityFramework/Extensions/QueryableExtensions.cs`. Новых предупреждений быть не должно.
 
@@ -65,8 +72,8 @@ dotnet pack Infrastructure.Shared/Infrastructure.Shared.csproj -c Release -o ./n
 | `Infrastructure.Caching` | net9.0 | 1.0.2 | Microsoft.Extensions.Caching.Memory | `ICacheService<TKey,TValue>`, `MemoryCacheService<TKey,TValue>` |
 | `Infrastructure.Networks` | net9.0 | 2.0.0 | → Shared | `HttpClientExtension.PostAsync<TIn,TOut>`, enum `MediaType` + `MediaTypeExtension` |
 | `Infrastructure.EntityFramework` | net9.0 | 1.0.4 | EF Core 9 + → Shared | `DbContextBase` (Add/Update/Remove с Detach), `QueryableExtensions` (`LeftJoin`, `Page`, `ToListAsync`) |
-| `Infrastructure.Mapping` | net9.0 | 1.0.0 | — | `IMapper<TSource,TDest>`, `IDataMapper<TSource,TDest,TData>`, `CollectionMappingExtensions` |
-| `Infrastructure.Mapping.AutoMapper` | net9.0 | 1.0.0 | AutoMapper 16 + → Mapping | `Mapper<TSource,TDest>` — адаптер над AutoMapper |
+| `Infrastructure.Mapping` | netstandard2.0 | 2.0.0 | — | `IMapper<TSource,TDest>`, `IDataMapper<TSource,TDest,TData>`, `CollectionMappingExtensions` |
+| `Infrastructure.Mapping.AutoMapper` | netstandard2.0 | 2.0.0 | AutoMapper 17 + → Mapping | `Mapper<TSource,TDest>` — адаптер над AutoMapper |
 | `Infrastructure.AspNetCore` | net9.0 | 1.0.1 | SDK.Web, `OutputType=Library` | `StartupBase` (Configuration/Environment + виртуальные `ConfigureServices`/`Configure`) |
 | `Infrastructure.Disposable` | net9.0 | 1.0.1 | — | `DisposableBase` — sync/async освобождение ресурсов + финализатор |
 | `Infrastructure.Foundation` | netstandard2.0 | 1.0.0 | — | MVVM: `RelayCommand`, `RelayCommand<T>`, `NotifyPropertyChangedBase`, `NotifyPropertyChangedWithValuesBase` |
@@ -87,7 +94,8 @@ dotnet pack Infrastructure.Shared/Infrastructure.Shared.csproj -c Release -o ./n
 
 - **Пространства имён** совпадают с путём к файлу (`Infrastructure.Caching.Services`). В проектах
   `net9.0` — file-scoped namespace (`namespace X;`) и `ImplicitUsings`/`Nullable` включены. В
-  `Infrastructure.Foundation`, `Infrastructure.Wpf` (net48, `Nullable`/`ImplicitUsings` не заданы)
+  `Infrastructure.Foundation`, `Infrastructure.Mapping`, `Infrastructure.Mapping.AutoMapper`,
+  `Infrastructure.Wpf` (net48, `Nullable`/`ImplicitUsings` не заданы)
   и части тестов (`Networks.Tests`, `Testing.XUnit`) — блочные
   неймспейсы и явные `using`; не «унифицируем» это без необходимости.
 - **XML-документация на русском языке** обязательна для публичных членов (`/// <summary>`,
@@ -95,7 +103,8 @@ dotnet pack Infrastructure.Shared/Infrastructure.Shared.csproj -c Release -o ./n
   Часть файлов имеет UTF-8 BOM — не убираем его.
 - **Проверка аргументов** в начале публичных методов: `ArgumentNullException.ThrowIfNull(x, nameof(x))`,
   `ArgumentException.ThrowIfNullOrWhiteSpace(x)`. Для `netstandard2.0` и `net48` —
-  `x ?? throw new ArgumentNullException(nameof(x))`.
+  `if (x == null) throw new ArgumentNullException(nameof(x))` (в netstandard2.0 конструкция `x ?? throw`
+  не допустима в statement-позиции); для `net9.0` — `ArgumentNullException.ThrowIfNull(x, nameof(x))`.
 - **Члены группировать** `#region Поля / Конструкторы / Методы` там, где в файле это уже принято.
 - Асинхронные методы — суффикс `Async` и возврат `Task`/`ValueTask`; `ConfigureAwait(false)` только
   в библиотеках, вызываемых из UI-кода (см. `DisposableBase`).
